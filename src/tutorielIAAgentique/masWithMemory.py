@@ -104,11 +104,11 @@ def orchestrator_node(state: AgentState) -> AgentState:
 # ══════════════════════════════════════════════════════════════
 def researcher_node(state: AgentState) -> AgentState:
     past_context = memory.retrieve(state["query"])
-    # ── CORRECTIF : tronquer pour rester dans les limites TPM ──
-    past_context = past_context[:600]          # ← ajouté
+    # ── FIX: truncate to remain within the TPM limits ──────────
+    past_context = past_context[:600]          # Added
     debug_print("MEMORY CONTEXT", past_context)
     web_results = search_web(state['query'])
-    web_results = web_results[:400]            # ← ajouté
+    web_results = web_results[:400]            # Added
     prompt = f"""Tu es un agent de recherche avec mémoire.
 
     Interactions passées pertinentes (résumé) :
@@ -241,7 +241,7 @@ app = workflow.compile()
 # Researcher receives 2 past Q/A pairs and deepens its answer.
 #
 # Expected debug output:
-#   Query 1 → MEMORY CONTEXT: "Aucune mémoire disponible."
+#   Query 1 → MEMORY CONTEXT: "No memory available."
 #   Query 2 → MEMORY CONTEXT: [answer from query 1]
 #   Query 3 → MEMORY CONTEXT: [answers from queries 1 and 2]
 # ══════════════════════════════════════════════════════════════
