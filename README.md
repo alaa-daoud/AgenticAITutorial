@@ -1,4 +1,4 @@
-# Tutoriel IA Agentique
+# Agentic AI Tutorial
 
 ## Installation
 
@@ -6,14 +6,15 @@
 git clone https://github.com/maximemorge/tutorielIAAgentique.git
 cd tutorielIAAgentique
 python -m venv .venv
-source .venv/bin/activate  # Linux/Mac
-# ou sous Windows :
+source .venv/bin/activate  # Linux/macOS
+# On Windows:
 # .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env       # puis renseignez votre clé API
+pip install -e .
+cp .env.example .env       # Then enter your API key
 ```
 
-## Structure du projet
+## Project structure
 
 ```
 tutorielIAAgentique/
@@ -31,13 +32,13 @@ tutorielIAAgentique/
 
 ## Documentation
 
-Pour participer au tutoriel, suivez les instructions disponibles sur le
-[wiki du projet](https://github.com/maximemorge/tutorielIAAgentique/wiki).
+To take part in the tutorial, follow the instructions in the local
+[English tutorial guide](docs/wiki/README.md).
 
-## Prérequis
+## Prerequisites
 
-- Python 3.11+
-- Une clé API Groq (disponible sur [console.groq.com](https://console.groq.com))
+- Python 3.11 or later
+- A Groq API key (available at [console.groq.com](https://console.groq.com))
 
-En amont du tutoriel, vous pouvez préparer votre machine en suivant les instructions disponibles
-[ici](https://github.com/maximemorge/tutorielIAAgentique/wiki/01Prerequisites).
+Before the tutorial, prepare your machine by following the local
+[prerequisites guide](docs/wiki/01-prerequisites.md).

@@ -203,7 +203,7 @@ def synthesizer_node(state: AgentState) -> AgentState:
 
     sr_retries = state.get('sr_retries', 0)  # type: ignore
 
-    # Score trop bas et quota de retries non atteint → RETRY
+    # Score is too low and the retry limit has not been reached → RETRY
     if mean_score < 2 and sr_retries < 1:
         retry_reason = (
             f"RETRY – self-reflection score trop bas ({mean_score:.2f}/5). "
@@ -218,7 +218,7 @@ def synthesizer_node(state: AgentState) -> AgentState:
             'sr_retries':          sr_retries + 1,
         }
 
-    # Qualité acceptable ou quota atteint → on accepte et on stocke
+    # Quality is acceptable or the retry limit was reached → accept and store
     if mean_score < 2:
         debug_print("SELF-REFLECT DECISION",
                     f"Score {mean_score:.2f}/5 < 2 mais quota SR atteint → ACCEPTED")
@@ -232,7 +232,7 @@ def synthesizer_node(state: AgentState) -> AgentState:
     )
     debug_print("MEMORY STORED", f"Stored answer for: {state['query'][:80]}...")
 
-    # ← critique réinitialisé à APPROVED pour stopper la boucle
+    # Reset critique to APPROVED to stop the loop
     return {
         'final_answer':        final_answer,
         'self_reflect_scores': scores,
@@ -244,13 +244,13 @@ def synthesizer_node(state: AgentState) -> AgentState:
 # Routing
 # ══════════════════════════════════════════════════════════════
 def should_retry(state: AgentState) -> str:
-    """Routing depuis le critic."""
+    """Route from the critic."""
     if "APPROVED" in state["critique"] or state["iteration"] >= 2:
         return "synthesize"
     return "retry"
 
 def after_synthesizer(state: AgentState) -> str:
-    """Routing depuis le synthesizer : END si réponse finale, sinon retry."""
+    """Route from the synthesizer: END for a final answer, otherwise retry."""
     if state.get('final_answer'):
         return END
     return "retry"
@@ -286,7 +286,7 @@ app = workflow.compile()
 
 
 # ══════════════════════════════════════════════════════════════
-# Run — 3 requêtes successives sur le même thème
+# Run — three successive queries on the same topic
 # ══════════════════════════════════════════════════════════════
 requetes = [
     "Quels sont les impacts économiques de l'IA générative en France d'ici 2030 ?",
