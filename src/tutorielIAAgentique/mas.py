@@ -38,7 +38,7 @@ def orchestrator_node(state: AgentState) -> AgentState:
 
 # ── Researcher Agent ──────────────────────────────────────────
 def search_web(query: str) -> str:
-    """Recherche DuckDuckGo et retourne les 3 premiers résultats."""
+    """Search DuckDuckGo and return the first three results."""
     results = list(DDGS().text(query, max_results=3))
     return '\n'.join([f"- {r['title']}: {r['body']}" for r in results])
 
@@ -48,7 +48,7 @@ def researcher_node(state: AgentState) -> AgentState:
     Plan : {state['plan']}
     Utilise tes connaissances et sois précis avec les sources.
     Fournis des faits vérifiables."""
-    # Ici : on peut injecter les outils de la Partie 1
+    # The tools from Part 1 can be injected here.
     web_results = search_web(state['query'])
     prompt_with_context = prompt + f"\n\nRésultats web :\n{web_results}"
     response = llm.invoke(prompt_with_context)
@@ -120,7 +120,7 @@ workflow.add_edge('synthesizer', END)
 
 app = workflow.compile()
 
-# ── Exécution ─────────────────────────────────────────────────
+# ── Execution ─────────────────────────────────────────────────
 REQ = "Quels sont les impacts économiques et sociaux de l'IA générative en France d'ici 2030 ?"
 print(f"Query: {REQ}")
 result = app.invoke({
