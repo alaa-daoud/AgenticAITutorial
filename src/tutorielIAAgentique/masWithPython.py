@@ -88,7 +88,7 @@ def search_web(query: str, max_results: int = 3) -> str:
     return '\n'.join([f"- {r['title']}: {r['body']}" for r in results])
 
 def execute_python(code: str, timeout: int = 5) -> str:
-    """Exécute du code Python dans un sous-processus sandboxé."""
+    """Run Python code in a sandboxed subprocess."""
     try:
         result = subprocess.run(
             ['python', '-c', code],
@@ -109,7 +109,7 @@ def _extract_code(text: str) -> str | None:
     return m.group(1).strip() if m else None
 
 def self_reflect(answer: str, query: str) -> dict:
-    """Auto-évaluation de la réponse sur 3 critères (1-5)."""
+    """Evaluate the answer against three criteria (1–5)."""
     prompt = (
         "Évalue ta propre réponse sur 3 critères (score entier de 1 à 5) :\n"
         "- completude : tous les aspects de la question sont-ils traités ?\n"
@@ -123,7 +123,7 @@ def self_reflect(answer: str, query: str) -> dict:
     resp = llm.invoke(prompt)
     raw  = strip_think(resp.content)  # type: ignore
 
-    # Extraction robuste du JSON
+    # Robust JSON extraction
     json_match = re.search(r'\{[^{}]+\}', raw, re.DOTALL)
     if json_match:
         try:
@@ -133,7 +133,7 @@ def self_reflect(answer: str, query: str) -> dict:
         except json.JSONDecodeError:
             pass
 
-    # Fallback neutre — ne déclenche pas de RETRY intempestif
+    # Neutral fallback — do not trigger an unnecessary RETRY
     return {
         'completude': 3, 'precision': 3, 'clarte': 3,
         'commentaire': f'parse error — raw: {raw[:200]!r}',
@@ -141,7 +141,7 @@ def self_reflect(answer: str, query: str) -> dict:
 
 
 # ══════════════════════════════════════════════════════════════
-# Mini-ReAct coder — boucle interne du Researcher
+# Mini-ReAct coder — Researcher's internal loop
 # ══════════════════════════════════════════════════════════════
 def mini_react_coder(task: str, context: str = '', max_steps: int = 3) -> str:
     system = (
@@ -302,7 +302,7 @@ def synthesizer_node(state: AgentState) -> AgentState:
         f"Commentaire : {scores.get('commentaire', '')}"
     )
 
-    # RETRY uniquement si score vraiment bas ET quota non atteint
+    # RETRY only when the score is very low AND the limit has not been reached
     if mean_score < 3.5 and state['iteration'] < 2:
         retry_msg = (
             f"RETRY – self-reflection score trop bas ({mean_score:.2f}/5). "
@@ -324,7 +324,7 @@ def synthesizer_node(state: AgentState) -> AgentState:
     )
     debug_print("SELF-REFLECT DECISION", f"Score {mean_score:.2f}/5 ≥ 3.5 → ACCEPTED")
 
-    # ← critique réinitialisé pour stopper la boucle
+    # Reset critique to APPROVED to stop the loop
     return {
         'final_answer':        final_answer,
         'self_reflect_scores': scores,
@@ -341,7 +341,7 @@ def should_retry(state: AgentState) -> str:
     return "retry"
 
 def after_synthesizer(state: AgentState) -> str:
-    """Route vers END si réponse finale produite, sinon retry."""
+    """Route to END if a final answer was produced; otherwise, retry."""
     if state.get('final_answer'):
         return END
     return "retry"
