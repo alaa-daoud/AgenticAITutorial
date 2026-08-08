@@ -33,7 +33,7 @@ tutorielIAAgentique/
 ## Documentation
 
 To take part in the tutorial, follow the instructions in the local
-[English tutorial guide](docs/wiki/README.md).
+[English tutorial guide](docs/wiki/Home.md).
 
 ## Prerequisites
 
@@ -41,4 +41,4 @@ To take part in the tutorial, follow the instructions in the local
 - A Groq API key (available at [console.groq.com](https://console.groq.com))
 
 Before the tutorial, prepare your machine by following the local
-[prerequisites guide](docs/wiki/01-prerequisites.md).
+[prerequisites guide](docs/wiki/01-Prerequisites.md).
