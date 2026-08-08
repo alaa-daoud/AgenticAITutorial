@@ -10,6 +10,7 @@ source .venv/bin/activate  # Linux/macOS
 # On Windows:
 # .venv\Scripts\activate
 pip install -r requirements.txt
+pip install -e .
 cp .env.example .env       # Then enter your API key
 ```
 
@@ -31,13 +32,13 @@ tutorielIAAgentique/
 
 ## Documentation
 
-To take part in the tutorial, follow the instructions on the
-[project wiki](https://github.com/maximemorge/tutorielIAAgentique/wiki).
+To take part in the tutorial, follow the instructions in the local
+[English tutorial guide](docs/wiki/README.md).
 
 ## Prerequisites
 
 - Python 3.11 or later
 - A Groq API key (available at [console.groq.com](https://console.groq.com))
 
-Before the tutorial, you can prepare your machine by following the instructions
-[here](https://github.com/maximemorge/tutorielIAAgentique/wiki/01Prerequisites).
+Before the tutorial, prepare your machine by following the local
+[prerequisites guide](docs/wiki/01-prerequisites.md).
